@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlowUp - Premium Skincare</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>GlowUp</h2>
+                </div>
+                <div class="nav-icons-group">
+                    <div class="nav-icons">
+                        <i class="fas fa-heart" aria-label="Wishlist"></i>
+                        <i class="fas fa-shopping-cart" aria-label="Shopping Cart"></i>
+                    </div>
+                    <div class="theme-toggle">
+                        <i class="fas fa-sun" id="theme-icon" aria-label="Toggle theme"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <nav class="secondary-nav">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#routine">Routine Finder</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Your hero section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Your Perfect Skincare Routine</h1>
+                <p>Premium products for healthy, glowing skin</p>
+                <button class="cta-button" type="button">Explore Products</button>
+            </div>
+        </section>
+
+        <!-- Product showcase -->
+        <section class="product-showcase" id="products">
+            <div class="container">
+                <h2>Featured Product</h2>
+                <div class="product-container">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img src="./images/serum.png" alt="Glow Hydrating Serum" id="main-img" />
+                        </div>
+                        <div class="image-thumbnails">
+                            <img src="./images/serum.png" alt="View 1" class="thumbnail active" />
+                            <img src="./images/ser1.png" alt="View 2" class="thumbnail" />
+                            <img src="./images/ser2.png" alt="View 3" class="thumbnail" />
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h1 class="product-name">Glow Hydrating Serum</h1>
+                        <div class="price">₹899</div>
+                        <div class="short-description">
+                            <p>Advanced hydration formula with hyaluronic acid for plump, dewy skin. Reduces fine lines and boosts radiance.</p>
+                        </div>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="review-count">(128 reviews)</span>
+                        </div>
+
+                        <div class="variant-selector">
+                            <h3>Select Variant</h3>
+                            <div class="option-group">
+                                <label>Skin Type:</label>
+                                <div class="options">
+                                    <button class="option-btn active" type="button">Dry</button>
+                                    <button class="option-btn" type="button">Oily</button>
+                                    <button class="option-btn" type="button">Combination</button>
+                                </div>
+                            </div>
+                            <div class="option-group">
+                                <label>Size:</label>
+                                <div class="options">
+                                    <button class="option-btn" type="button">30ml</button>
+                                    <button class="option-btn active" type="button">50ml</button>
+                                    <button class="option-btn" type="button">100ml</button>
+                                </div>
+                            </div>
+                            <div class="option-group">
+                                <label>Fragrance:</label>
+                                <div class="options">
+                                    <button class="option-btn active" type="button">None</button>
+                                    <button class="option-btn" type="button">Light</button>
+                                    <button class="option-btn" type="button">Strong</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="add-to-cart-section">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" type="button" id="decrease">-</button>
+                                <span class="qty-value" id="qty-value">1</span>
+                                <button class="qty-btn" type="button" id="increase">+</button>
+                            </div>
+                            <button class="add-to-cart-btn" type="button">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="wishlist-btn" type="button">
+                                <i class="far fa-heart"></i> Wishlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-description">
+                    <div class="tabs">
+                        <button class="tab-btn active" type="button" data-tab="description">Description</button>
+                        <button class="tab-btn" type="button" data-tab="ingredients">Ingredients</button>
+                        <button class="tab-btn" type="button" data-tab="how-to-use">How to Use</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="description">
+                            <p>Our Glow Hydrating Serum is formulated with premium hyaluronic acid and vitamin B5 to deeply hydrate and plump the skin. This lightweight serum absorbs quickly without leaving a greasy residue, making it perfect for all skin types.</p>
+                            <p>Experience visible results in just 7 days with regular use. The serum helps reduce the appearance of fine lines, improves skin elasticity, and creates a radiant, healthy glow.</p>
+                        </div>
+                        <div class="tab-pane" id="ingredients">
+                            <p>Aqua, Glycerin, Sodium Hyaluronate, Panthenol, Niacinamide, Hydrolyzed Hyaluronic Acid, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin</p>
+                        </div>
+                        <div class="tab-pane" id="how-to-use">
+                            <p>Apply 2-3 drops to clean, damp skin in the morning and/or evening. Gently pat into the skin until absorbed. Follow with your favorite moisturizer. For best results, use consistently.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits section -->
+        <section class="product-benefits">
+            <div class="container">
+                <h2>Why You'll Love It</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-sun feature-icon"></i>
+                        <h3>Brightens Skin</h3>
+                        <p>Reduces dullness and promotes a radiant complexion</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-leaf feature-icon"></i>
+                        <h3>Paraben-Free</h3>
+                        <p>Safe formulation without harmful chemicals</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-flask feature-icon"></i>
+                        <h3>Dermatologically Tested</h3>
+                        <p>Proven safe and effective for all skin types</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-tint feature-icon"></i>
+                        <h3>Deep Hydration</h3>
+                        <p>Locks in moisture for 24-hour hydration</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="reviews-section">
+            <div class="container">
+                <h2>Customer Reviews</h2>
+                <div class="reviews-container">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <h4>Priya Sharma</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">This serum has transformed my skin! My complexion is so much more even and I've noticed a significant reduction in fine lines. Highly recommend!</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <h4>Rohan Mehta</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">Great product for the price. My wife loves it and I can see the difference in her skin. Will definitely be buying again.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <h4>Ananya Patel</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">I have sensitive skin and this serum is gentle yet effective. No irritation and my skin feels so soft and hydrated.</p>
+                    </div>
+                </div>
+
+                <div class="review-form">
+                    <h3>Leave a Review</h3>
+                    <form id="review-form">
+                        <input type="text" placeholder="Your Name" required />
+                        <div class="rating-input">
+                            <label>Rating:</label>
+                            <div class="stars">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <textarea placeholder="Your Review" required></textarea>
+                        <button type="submit">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini cart -->
+        <section class="mini-cart-section">
+            <div class="container">
+                <h2>Quick Add to Cart</h2>
+                <div class="mini-cart-grid">
+                    <div class="mini-product-card">
+                        <img src="./images/nightcream.png" alt="Night Repair Cream" />
+                        <div class="mini-product-info">
+                            <h4>Night Repair</h4>
+                            <span class="mini-price">₹1299</span>
+                        </div>
+                        <button class="mini-add-btn" type="button" aria-label="Add Night Repair to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="mini-product-card">
+                        <img src="./images/vitaminc.png" alt="Vitamin C Serum" />
+                        <div class="mini-product-info">
+                            <h4>Vitamin C</h4>
+                            <span class="mini-price">₹999</span>
+                        </div>
+                        <button class="mini-add-btn" type="button" aria-label="Add Vitamin C Serum to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="mini-product-card">
+                        <img src="./images/mist.png" alt="Hydrating Mist" />
+                        <div class="mini-product-info">
+                            <h4>Hydrating Mist</h4>
+                            <span class="mini-price">₹799</span>
+                        </div>
+                        <button class="mini-add-btn" type="button" aria-label="Add Hydrating Mist to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="mini-product-card">
+                        <img src="./images/cleanser.png" alt="Gentle Cleanser" />
+                        <div class="mini-product-info">
+                            <h4>Gentle Cleanser</h4>
+                            <span class="mini-price">₹699</span>
+                        </div>
+                        <button class="mini-add-btn" type="button" aria-label="Add Gentle Cleanser to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related products -->
+        <section class="related-products">
+            <div class="container">
+                <h2>You Might Also Like</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="./images/nightcream.png" alt="Night Repair Cream" />
+                        <h3>Night Repair Cream</h3>
+                        <div class="price">₹1299</div>
+                        <button class="add-to-cart-mini" type="button">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/vitaminc.png" alt="Vitamin C Serum" />
+                        <h3>Vitamin C Serum</h3>
+                        <div class="price">₹999</div>
+                        <button class="add-to-cart-mini" type="button">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/mist.png" alt="Hydrating Mist" />
+                        <h3>Hydrating Mist</h3>
+                        <div class="price">₹799</div>
+                        <button class="add-to-cart-mini" type="button">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="./images/cleanser.png" alt="Gentle Cleanser" />
+                        <h3>Gentle Cleanser</h3>
+                        <div class="price">₹699</div>
+                        <button class="add-to-cart-mini" type="button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skincare quiz -->
+        <section class="skincare-quiz" id="routine">
+            <div class="container">
+                <h2>Find Your Perfect Skincare Routine</h2>
+                <div class="quiz-container">
+                    <div class="quiz-step active" id="step1">
+                        <h3>What's your skin type?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" type="button">Dry</button>
+                            <button class="quiz-option" type="button">Oily</button>
+                            <button class="quiz-option" type="button">Combination</button>
+                            <button class="quiz-option" type="button">Sensitive</button>
+                        </div>
+                    </div>
+                    <div class="quiz-step" id="step2">
+                        <h3>What are your main concerns?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" type="button">Acne</button>
+                            <button class="quiz-option" type="button">Aging</button>
+                            <button class="quiz-option" type="button">Dullness</button>
+                            <button class="quiz-option" type="button">Dryness</button>
+                        </div>
+                    </div>
+                    <div class="quiz-step" id="step3">
+                        <h3>What's your age range?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option" type="button">18-25</button>
+                            <button class="quiz-option" type="button">26-35</button>
+                            <button class="quiz-option" type="button">36-45</button>
+                            <button class="quiz-option" type="button">45+</button>
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="quiz-nav-btn" type="button" id="prev-btn">Previous</button>
+                        <button class="quiz-nav-btn" type="button" id="next-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GlowUp</h3>
+                    <p>Premium skincare for healthy, glowing skin.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="index.html#routine">Routine Finder</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <link rel="stylesheet" href="alert-styles.css">
+    <script src="theme-toggle.js"></script>
+    <script src="script.js"></script>
+    <script src="alert-system.js"></script>
+</body>
+</html>
